@@ -1,0 +1,225 @@
+/* ============================================================
+   OllamaChat — Layout
+   ============================================================ */
+
+.app-shell {
+  position: relative;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  grid-template-rows: var(--navbar-h) 1fr;
+  grid-template-areas:
+    "sidebar navbar"
+    "sidebar main";
+  background: var(--bg-base);
+  transition: grid-template-columns var(--dur-slow) var(--ease-in-out);
+}
+
+.app-shell.sidebar-collapsed {
+  grid-template-columns: var(--sidebar-w-collapsed) 1fr;
+}
+
+/* Ambient background wash, fixed behind everything */
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--gradient-ambient);
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  will-change: transform;
+}
+
+.ambient-orb--a {
+  width: 480px;
+  height: 480px;
+  top: -140px;
+  left: -80px;
+  background: radial-gradient(circle, rgba(124, 134, 255, 0.35), transparent 70%);
+  animation: driftA 22s ease-in-out infinite;
+}
+
+.ambient-orb--b {
+  width: 420px;
+  height: 420px;
+  bottom: -160px;
+  right: -100px;
+  background: radial-gradient(circle, rgba(85, 217, 207, 0.28), transparent 70%);
+  animation: driftB 26s ease-in-out infinite;
+}
+
+/* ---- Navbar ---- */
+.navbar {
+  grid-area: navbar;
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 0 var(--space-6);
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.navbar-left,
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* ---- Sidebar ---- */
+.sidebar {
+  grid-area: sidebar;
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border-subtle);
+  overflow: hidden;
+  padding: var(--space-5) var(--space-4);
+  gap: var(--space-6);
+}
+
+.sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.sidebar-scroll {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-right: var(--space-1);
+}
+
+.sidebar-footer {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* ---- Main column ---- */
+.main-col {
+  grid-area: main;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.conversation-area {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-7) var(--space-6) var(--space-4);
+}
+
+.conversation-inner {
+  max-width: var(--composer-max-w);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.composer-region {
+  padding: 0 var(--space-6) var(--space-5);
+}
+
+.composer-inner {
+  max-width: var(--composer-max-w);
+  margin: 0 auto;
+}
+
+.app-footer {
+  text-align: center;
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+  padding: 0 var(--space-6) var(--space-4);
+}
+
+.app-footer a {
+  color: var(--text-tertiary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.app-footer a:hover {
+  color: var(--text-secondary);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 980px) {
+  .app-shell,
+  .app-shell.sidebar-collapsed {
+    grid-template-columns: 0 1fr;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--sidebar-w);
+    transform: translateX(-100%);
+    transition: transform var(--dur-slow) var(--ease-in-out);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .app-shell.sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .sidebar-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    background: rgba(4, 5, 8, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+
+  .app-shell.sidebar-open .sidebar-scrim {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .navbar {
+    padding: 0 var(--space-4);
+  }
+
+  .conversation-area {
+    padding: var(--space-5) var(--space-3) var(--space-3);
+  }
+
+  .composer-region {
+    padding: 0 var(--space-3) var(--space-3);
+  }
+}
+
+@media (max-width: 560px) {
+  .navbar-brand-text {
+    display: none;
+  }
+}

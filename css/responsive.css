@@ -1,0 +1,53 @@
+/* ============================================================
+   OllamaChat — Responsive
+   ============================================================ */
+
+@media (max-width: 720px) {
+  .msg-col {
+    max-width: 90%;
+  }
+
+  .composer {
+    border-radius: var(--radius-lg);
+    padding: var(--space-2);
+    padding-left: var(--space-4);
+  }
+
+  .brand-tag {
+    display: none;
+  }
+
+  .navbar-right .btn span {
+    display: none;
+  }
+
+  .empty-illustration {
+    width: 88px;
+    height: 88px;
+  }
+
+  .modal-card {
+    padding: var(--space-5);
+  }
+}
+
+@media (max-width: 420px) {
+  .pulse-status span.pulse-label {
+    display: none;
+  }
+
+  .conversation-area {
+    padding: var(--space-4) var(--space-2) var(--space-2);
+  }
+
+  .composer-region {
+    padding: 0 var(--space-2) var(--space-2);
+  }
+}
+
+@media (hover: none) {
+  .msg-actions {
+    opacity: 1;
+    transform: none;
+  }
+}

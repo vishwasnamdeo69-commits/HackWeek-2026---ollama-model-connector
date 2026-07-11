@@ -1,0 +1,100 @@
+/* ============================================================
+   OllamaChat — Design Tokens
+   Palette: charcoal/graphite base, soft indigo + emerald accents.
+   ============================================================ */
+:root {
+  /* ---- Surfaces ---- */
+  --bg-void: #0a0b10;
+  --bg-base: #0e1016;
+  --bg-panel: #14161f;
+  --bg-elevated: #1a1d28;
+  --bg-elevated-hover: #20232f;
+  --bg-glass: rgba(20, 22, 31, 0.72);
+  --bg-glass-light: rgba(255, 255, 255, 0.035);
+
+  /* ---- Borders ---- */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-muted: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  /* ---- Text ---- */
+  --text-primary: #edeef3;
+  --text-secondary: #9a9fb0;
+  --text-tertiary: #676c7d;
+  --text-on-accent: #0e1016;
+
+  /* ---- Accents ---- */
+  --accent-indigo: #7c86ff;
+  --accent-indigo-dim: #5a62c4;
+  --accent-indigo-glow: rgba(124, 134, 255, 0.35);
+  --accent-purple: #a78bfa;
+  --accent-cyan: #55d9cf;
+  --accent-emerald: #34d399;
+  --accent-emerald-glow: rgba(52, 211, 153, 0.35);
+  --accent-amber: #f5b955;
+  --accent-amber-glow: rgba(245, 185, 85, 0.32);
+  --accent-rose: #f2707f;
+  --accent-rose-glow: rgba(242, 112, 127, 0.32);
+
+  /* ---- Gradients ---- */
+  --gradient-brand: linear-gradient(135deg, var(--accent-indigo) 0%, var(--accent-purple) 55%, var(--accent-cyan) 100%);
+  --gradient-panel: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0) 40%);
+  --gradient-ambient: radial-gradient(circle at 30% 20%, rgba(124, 134, 255, 0.16), transparent 60%),
+    radial-gradient(circle at 80% 70%, rgba(85, 217, 207, 0.1), transparent 55%);
+
+  /* ---- Typography ---- */
+  --font-display: "Manrope", "Inter", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8375rem;
+  --fs-base: 0.9375rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.6rem;
+  --fs-2xl: 2.1rem;
+
+  /* ---- Spacing scale ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 56px;
+
+  /* ---- Radii ---- */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* ---- Shadows ---- */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.45);
+  --shadow-glow-indigo: 0 0 0 1px rgba(124, 134, 255, 0.25), 0 0 32px rgba(124, 134, 255, 0.18);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 140ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
+
+  /* ---- Layout ---- */
+  --sidebar-w: 288px;
+  --sidebar-w-collapsed: 76px;
+  --navbar-h: 64px;
+  --composer-max-w: 820px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    /* App is intentionally dark-first per design brief; reserved for future light theme. */
+  }
+}
